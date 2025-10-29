@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema simplificado de separação de estoque">
+    <title>RepositionFlow Simple</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- TELA DE SELEÇÃO DE ROLE -->
+    <div id="roleSelectionScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">📦</div>
+                <h1 class="login-title">RepositionFlow Simple</h1>
+                <p class="login-subtitle">Sistema de Separação de Estoque</p>
+            </div>
+            <form id="roleForm">
+                <div class="form-group">
+                    <label for="userName">Seu Nome</label>
+                    <input type="text" id="userName" placeholder="Digite seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Sua Função</label>
+                    <select id="userRole" required>
+                        <option value="">Escolha sua função...</option>
+                        <option value="atendente">👤 Atendente (Enviar Planilha)</option>
+                        <option value="separador">📋 Separador (Baixar Planilha)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Continuar →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">📦 RepositionFlow Simple</div>
+                <div class="user-info">
+                    <span class="user-badge" id="userDisplay"></span>
+                    <button class="btn btn-ghost btn-sm" id="btnLogout">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- VIEW: ATENDENTE -->
+            <div id="atendenteView" class="hidden">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Nova Requisição</h1>
+                        <p>Envie uma planilha Excel para o separador</p>
+                    </div>
+
+                    <!-- Formulário de Upload -->
+                    <div class="card">
+                        <form id="uploadForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="storeName">Nome da Loja *</label>
+                                    <input type="text" id="storeName" placeholder="Ex: Loja Centro" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="priority">Prioridade</label>
+                                    <select id="priority">
+                                        <option value="baixa">🟢 Baixa</option>
+                                        <option value="media" selected>🟡 Média</option>
+                                        <option value="alta">🔴 Alta</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fileInput">Planilha Excel (.xlsx, .xls) *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="fileInput" accept=".xlsx,.xls" required>
+                                    <span class="file-input-label">📎 Escolher arquivo...</span>
+                                </div>
+                                <small class="form-hint">
+                                    Formato: Colunas obrigatórias: SKU/Cod Material, Descrição, Quantidade
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmit">
+                                📤 Enviar Requisição
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Lista de Requisições Enviadas -->
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2 class="card-title">Minhas Requisições</h2>
+                        <div id="atendenteTasksList" class="tasks-list">
+                            <div class="empty-state">
+                                <span class="empty-icon">📋</span>
+                                <p>Nenhuma requisição enviada ainda</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: SEPARADOR -->
+            <div id="separadorView" class="hidden">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Requisições Pendentes</h1>
+                        <p>Baixe as planilhas para separação</p>
+                    </div>
+
+                    <!-- Lista de Requisições Pendentes -->
+                    <div id="separadorTasksList" class="tasks-grid">
+                        <div class="empty-state">
+                            <span class="empty-icon">📭</span>
+                            <p>Nenhuma requisição pendente</p>
+                        </div>
+                    </div>
+
+                    <!-- Requisições Baixadas -->
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Já Baixadas</h2>
+                        <div id="downloadedTasksList" class="tasks-grid">
+                            <div class="empty-state">
+                                <span class="empty-icon">✅</span>
+                                <p>Nenhuma requisição baixada ainda</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
